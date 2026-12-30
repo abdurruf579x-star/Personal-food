@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f97316">
+  <title>Food House | অনলাইনে খাবার অর্ডার</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">🍔</span> Food House</a>
+    <button class="cart-button" id="cartButton">🛒 কার্ট <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">স্বাদে ভরপুর, ঘরে বসেই</p>
+        <h1>আপনার পছন্দের খাবার<br><span>এখন আপনার দরজায়!</span></h1>
+        <p>তাজা ও মজাদার খাবার অর্ডার করুন সহজেই।</p>
+        <a class="hero-link" href="#menu">মেনু দেখুন ↓</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">🍔🍟🥤</div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <div><p class="eyebrow">আমাদের মেনু</p><h2>জনপ্রিয় খাবার</h2></div>
+        <span class="small-note">পছন্দ করুন ও কার্টে যোগ করুন</span>
+      </div>
+      <div class="food-grid" id="foodGrid"></div>
+    </section>
+
+    <section class="checkout-section" id="checkout">
+      <div class="section-heading"><div><p class="eyebrow">আপনার অর্ডার</p><h2>কার্ট ও চেকআউট</h2></div></div>
+      <div class="checkout-layout">
+        <div class="cart-panel">
+          <h3>🛒 আপনার কার্ট</h3>
+          <div id="cartItems"><p class="empty">এখনো কোনো খাবার যোগ করেননি।</p></div>
+          <div class="total-row"><span>সর্বমোট</span><strong id="cartTotal">৳০</strong></div>
+        </div>
+        <form class="order-form" id="orderForm">
+          <h3>ডেলিভারির তথ্য</h3>
+          <label>আপনার নাম<input name="customer" required placeholder="নাম লিখুন"></label>
+          <label>মোবাইল নম্বর<input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></label>
+          <label>ডেলিভারি ঠিকানা<textarea name="address" required rows="3" placeholder="বাসা, রোড, এলাকা, জেলা"></textarea></label>
+          <label>পেমেন্ট পদ্ধতি
+            <select name="payment" required>
+              <option value="Cash on Delivery">ক্যাশ অন ডেলিভারি</option>
+              <option value="bKash (ম্যানুয়াল নিশ্চিতকরণ প্রয়োজন)">বিকাশ (ম্যানুয়াল নিশ্চিতকরণ প্রয়োজন)</option>
+              <option value="Nagad (ম্যানুয়াল নিশ্চিতকরণ প্রয়োজন)">নগদ (ম্যানুয়াল নিশ্চিতকরণ প্রয়োজন)</option>
+            </select>
+          </label>
+          <button class="primary-button full" type="submit">অর্ডার নিশ্চিত করুন</button>
+          <p class="form-note">নোট: এটি প্রাথমিক ডেমো। অনলাইন পেমেন্ট গ্রহণ করতে bKash/Nagad-এর অনুমোদিত পেমেন্ট গেটওয়ে ও ব্যাকএন্ড যুক্ত করতে হবে।</p>
+          <p id="orderMessage" class="order-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>Food House</strong><p>সুস্বাদু খাবার, সহজ অর্ডার।</p><small>© <span id="year"></span> Food House</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
